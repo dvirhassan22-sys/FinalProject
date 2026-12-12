@@ -1,11 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
 <Shell
     x:Class="MyFinalProject.AppShell"
-    xmlns:local="clr-namespace:MyFinalProject"
-    Title="MyFinalProject">
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:MyFinalProject.Views"
+    FlowDirection="RightToLeft"
+    Shell.FlyoutBehavior="Disabled"
+    Title="FocusUp">
 
     <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+        Title="התחברות"
+        Route="LoginPage"
+        ContentTemplate="{DataTemplate views:LoginPage}" />
+
+    <TabBar>
+        <ShellContent Title="היום" Route="MyDayPage" ContentTemplate="{DataTemplate views:MyDayPage}" />
+        <ShellContent Title="משימות" Route="TasksPage" ContentTemplate="{DataTemplate views:TasksPage}" />
+        <ShellContent Title="טיימר" Route="TimerPage" ContentTemplate="{DataTemplate views:TimerPage}" />
+        <ShellContent Title="תכנון" Route="PlannerPage" ContentTemplate="{DataTemplate views:PlannerPage}" />
+        <ShellContent Title="סטטיסטיקה" Route="StatisticsPage" ContentTemplate="{DataTemplate views:StatisticsPage}" />
+    </TabBar>
 
 </Shell>

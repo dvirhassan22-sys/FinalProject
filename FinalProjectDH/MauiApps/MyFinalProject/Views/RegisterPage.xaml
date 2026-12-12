@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.RegisterPage"
+             Title="הרשמה">
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="12">
+            <Label Text="יצירת חשבון חדש" Style="{StaticResource SectionTitle}" />
+
+            <Entry Placeholder="שם משתמש (לפחות 3 תווים)" Text="{Binding Username}" />
+            <Entry Placeholder="סיסמה (לפחות 6 תווים)" IsPassword="True" Text="{Binding Password}" />
+            <Entry Placeholder="אימות סיסמה" IsPassword="True" Text="{Binding ConfirmPassword}" />
+            <Entry Placeholder="שם פרטי" Text="{Binding FirstName}" />
+            <Entry Placeholder="שם משפחה" Text="{Binding LastName}" />
+            <Entry Placeholder="אימייל (אופציונלי)" Keyboard="Email" Text="{Binding Email}" />
+
+            <Label Text="כמה דקות פנויות יש לך ללמידה בכל יום?" />
+            <Entry Placeholder="דקות ביום" Keyboard="Numeric" Text="{Binding DailyMinutesText}" />
+
+            <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+
+            <Button Text="הרשמה" Command="{Binding RegisterCommand}" />
+            <Button Text="חזרה" Command="{Binding BackCommand}"
+                    BackgroundColor="Transparent" TextColor="{StaticResource Primary}" />
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

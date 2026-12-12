@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.SubjectsPage"
+             Title="מקצועות">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsGuest}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔒 מצב אורח – יש להתחבר או להירשם כדי להשתמש במסך זה." />
+                    <Button Text="להתחברות / הרשמה" Command="{Binding GoToLoginCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding IsNotGuest}">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="מקצוע חדש" Style="{StaticResource SectionTitle}" />
+                        <Entry Placeholder="שם המקצוע (למשל: מתמטיקה)" Text="{Binding NewName}" />
+                        <Picker Title="צבע" ItemsSource="{Binding ColorOptions}" ItemDisplayBinding="{Binding Name}"
+                                SelectedItem="{Binding SelectedColor}" />
+                        <Entry Placeholder="יעד שבועי בדקות" Keyboard="Numeric" Text="{Binding WeeklyGoalText}" />
+                        <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                        <Button Text="➕ הוספה" Command="{Binding AddCommand}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="המקצועות שלי" Style="{StaticResource SectionTitle}" />
+                <Label Text="עדיין לא הוספת מקצועות" IsVisible="{Binding IsEmpty}" />
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Subjects}" Spacing="8">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Border Style="{StaticResource Card}">
+                                <Grid ColumnDefinitions="6,*,Auto" ColumnSpacing="10">
+                                    <BoxView Color="{Binding ColorHex}" CornerRadius="3" />
+                                    <VerticalStackLayout Grid.Column="1">
+                                        <Label Text="{Binding Name}" FontAttributes="Bold" />
+                                        <Label Text="{Binding WeeklyGoalMinutes, StringFormat='יעד שבועי: {0} דקות'}" FontSize="12" />
+                                    </VerticalStackLayout>
+                                    <Button Grid.Column="2" Text="🗑" WidthRequest="50" BackgroundColor="#E53935"
+                                            Command="{Binding Source={RelativeSource AncestorType={x:Type vm:SubjectsViewModel}}, Path=DeleteCommand}"
+                                            CommandParameter="{Binding .}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

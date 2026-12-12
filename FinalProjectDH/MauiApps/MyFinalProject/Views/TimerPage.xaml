@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.TimerPage"
+             Title="טיימר למידה">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+            <Label Text="{Binding PhaseText}" HorizontalOptions="Center" Style="{StaticResource SectionTitle}" />
+            <Label Text="{Binding TimeText}" FontSize="72" FontAttributes="Bold" HorizontalOptions="Center" />
+            <Label Text="{Binding CompletedRounds, StringFormat='סבבי למידה שהושלמו: {0}'}" HorizontalOptions="Center" />
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding IsIdle}">
+                <Border Style="{StaticResource Card}" IsVisible="{Binding IsGuest}">
+                    <Label Text="מצב אורח: הטיימר עובד, אך הסשנים לא נשמרים להיסטוריה." />
+                </Border>
+
+                <VerticalStackLayout Spacing="8" IsVisible="{Binding IsNotGuest}">
+                    <Label Text="מקצוע" />
+                    <Picker ItemsSource="{Binding Subjects}" ItemDisplayBinding="{Binding Name}"
+                            SelectedItem="{Binding SelectedSubject}" />
+                    <Label Text="משימה" />
+                    <Picker ItemsSource="{Binding Tasks}" ItemDisplayBinding="{Binding Title}"
+                            SelectedItem="{Binding SelectedTask}" />
+                </VerticalStackLayout>
+
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                    <VerticalStackLayout>
+                        <Label Text="דקות למידה" />
+                        <Entry Keyboard="Numeric" Text="{Binding FocusMinutesText}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="דקות הפסקה" />
+                        <Entry Keyboard="Numeric" Text="{Binding BreakMinutesText}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </VerticalStackLayout>
+
+            <Button Text="▶ התחל" Command="{Binding StartCommand}" IsVisible="{Binding IsIdle}" />
+            <Button Text="■ עצור" Command="{Binding StopCommand}" IsVisible="{Binding IsRunning}"
+                    BackgroundColor="#E53935" />
+
+            <Border Style="{StaticResource Card}" IsVisible="{Binding HasSummary}">
+                <Label Text="{Binding SummaryText}" />
+            </Border>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

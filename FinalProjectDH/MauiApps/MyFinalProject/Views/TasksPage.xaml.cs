@@ -1,9 +1,20 @@
+using MyFinalProject.ViewModels;
+
 namespace MyFinalProject.Views;
 
-public partial class NewPage1 : ContentPage
+public partial class TasksPage : ContentPage
 {
-	public NewPage1()
-	{
-		InitializeComponent();
-	}
+    private readonly TasksPageViewModel _vm;
+
+    public TasksPage(TasksPageViewModel vm)
+    {
+        InitializeComponent();
+        BindingContext = _vm = vm;
+    }
+
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+        await _vm.LoadAsync();
+    }
 }

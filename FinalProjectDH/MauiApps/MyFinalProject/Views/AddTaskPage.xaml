@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.AddTaskPage"
+             Title="משימה חדשה">
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="10">
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding HasNoSubjects}">
+                <Label Text="עדיין אין מקצועות. יש ליצור מקצוע לפני הוספת משימה." />
+                <Button Text="📚 יצירת מקצוע" Command="{Binding GoSubjectsCommand}" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Spacing="10" IsVisible="{Binding HasSubjects}">
+                <Entry Placeholder="כותרת המשימה" Text="{Binding Title}" />
+
+                <Label Text="מקצוע" />
+                <Picker ItemsSource="{Binding Subjects}" ItemDisplayBinding="{Binding Name}"
+                        SelectedItem="{Binding SelectedSubject}" />
+
+                <Label Text="סוג" />
+                <Picker ItemsSource="{Binding TypeOptions}" SelectedIndex="{Binding TypeIndex}" />
+
+                <Label Text="תאריך הגשה / מבחן" />
+                <DatePicker Date="{Binding DueDate}" MinimumDate="{Binding MinimumDate}" />
+
+                <Label Text="רמת קושי" />
+                <Picker ItemsSource="{Binding LevelOptions}" SelectedIndex="{Binding DifficultyIndex}" />
+
+                <Label Text="חשיבות" />
+                <Picker ItemsSource="{Binding LevelOptions}" SelectedIndex="{Binding ImportanceIndex}" />
+
+                <Label Text="הערכת זמן עבודה (בדקות)" />
+                <Entry Keyboard="Numeric" Text="{Binding EstimatedMinutesText}" />
+
+                <Label Text="משימת אב (לחלוקת עבודה גדולה למשימות קטנות)" />
+                <Picker ItemsSource="{Binding ParentOptions}" ItemDisplayBinding="{Binding Title}"
+                        SelectedItem="{Binding SelectedParent}" />
+
+                <Editor Placeholder="הערות (אופציונלי)" HeightRequest="90" Text="{Binding Notes}" />
+
+                <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                <Button Text="שמירה" Command="{Binding SaveCommand}" />
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

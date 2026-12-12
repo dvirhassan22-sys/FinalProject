@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.AdminPage"
+             Title="ניהול משתמשים">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="גישה למנהלי מערכת בלבד" Style="{StaticResource ErrorLabel}" IsVisible="{Binding IsNotAdmin}" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Users}" Spacing="8" IsVisible="{Binding IsAdmin}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding FullName}" FontAttributes="Bold" />
+                                    <Label Text="{Binding Username, StringFormat='שם משתמש: {0}'}" FontSize="12" />
+                                    <Label Text="{Binding Role, StringFormat='תפקיד: {0}'}" FontSize="12" />
+                                </VerticalStackLayout>
+                                <Button Grid.Column="1" Text="👑" WidthRequest="50"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminViewModel}}, Path=ToggleRoleCommand}"
+                                        CommandParameter="{Binding .}" />
+                                <Button Grid.Column="2" Text="🗑" WidthRequest="50" BackgroundColor="#E53935"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:AdminViewModel}}, Path=DeleteCommand}"
+                                        CommandParameter="{Binding .}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+            <Label Text="👑 = החלפת תפקיד בין מנהל לרשום" FontSize="12" IsVisible="{Binding IsAdmin}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

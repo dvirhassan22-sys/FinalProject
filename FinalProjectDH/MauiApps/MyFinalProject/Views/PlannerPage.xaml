@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.PlannerPage"
+             Title="מתכנן חכם">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsGuest}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔒 מצב אורח – יש להתחבר או להירשם כדי להשתמש במסך זה." />
+                    <Button Text="להתחברות / הרשמה" Command="{Binding GoToLoginCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="12" IsVisible="{Binding IsNotGuest}">
+                <Border Style="{StaticResource Card}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Smart Planner 🧠" Style="{StaticResource SectionTitle}" />
+                        <Label Text="האלגוריתם נותן לכל משימה ציון עדיפות לפי קרבת המועד, רמת הקושי, החשיבות וכמות העבודה שנותרה, ומשבץ אותה בימים הפנויים בלי לחרוג מהזמן שהגדרת." FontSize="12" />
+                        <Label Text="זמן פנוי ללמידה ביום (בדקות)" />
+                        <Entry Keyboard="Numeric" Text="{Binding DailyMinutesText}" />
+                        <Label Text="{Binding ErrorMessage}" Style="{StaticResource ErrorLabel}" IsVisible="{Binding HasError}" />
+                        <Button Text="✨ בנה לי תוכנית" Command="{Binding GenerateCommand}" />
+                        <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="{Binding SummaryText}" FontAttributes="Bold" />
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Warnings}" Spacing="4" IsVisible="{Binding HasWarnings}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <Label Text="{Binding .}" Style="{StaticResource ErrorLabel}" FontSize="12" />
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout BindableLayout.ItemsSource="{Binding Plan}" Spacing="6" IsVisible="{Binding HasPlan}">
+                    <BindableLayout.ItemTemplate>
+                        <DataTemplate>
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{Binding DayText}" IsVisible="{Binding ShowDayHeader}"
+                                       Style="{StaticResource SectionTitle}" Margin="0,10,0,0" />
+                                <Border Style="{StaticResource Card}">
+                                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                                        <VerticalStackLayout>
+                                            <Label Text="{Binding TaskTitle}" FontAttributes="Bold" />
+                                            <Label Text="{Binding SubjectName}" FontSize="12" />
+                                            <Label Text="{Binding PriorityScore, StringFormat='ציון עדיפות: {0}'}" FontSize="11" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="1" Text="{Binding MinutesText}" FontAttributes="Bold" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </VerticalStackLayout>
+                        </DataTemplate>
+                    </BindableLayout.ItemTemplate>
+                </VerticalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

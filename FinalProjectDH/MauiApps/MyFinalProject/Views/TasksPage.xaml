@@ -1,9 +1,61 @@
-<ContentPage x:Class="MyFinalProject.Views.NewPage1"
-             Title="NewPage1">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyFinalProject.ViewModels"
+             x:Class="MyFinalProject.Views.TasksPage"
+             Title="משימות">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="10">
+        <VerticalStackLayout Grid.Row="0" Spacing="8">
+            <Border Style="{StaticResource Card}" IsVisible="{Binding IsGuest}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="🔒 מצב אורח – יש להתחבר או להירשם כדי להשתמש במסך זה." />
+                    <Button Text="להתחברות / הרשמה" Command="{Binding GoToLoginCommand}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <VerticalStackLayout Spacing="8" IsVisible="{Binding IsNotGuest}">
+                <SearchBar Placeholder="חיפוש משימה..." Text="{Binding SearchText}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Picker Title="מקצוע" ItemsSource="{Binding SubjectFilterOptions}"
+                            ItemDisplayBinding="{Binding Name}" SelectedItem="{Binding SelectedSubjectFilter}" />
+                    <Picker Grid.Column="1" Title="מיון" ItemsSource="{Binding SortOptions}"
+                            ItemDisplayBinding="{Binding DisplayName}" SelectedItem="{Binding SelectedSort}" />
+                </Grid>
+                <HorizontalStackLayout Spacing="8">
+                    <Switch IsToggled="{Binding OnlyPending}" />
+                    <Label Text="הצג רק משימות פתוחות" VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                    <Button Text="➕ משימה חדשה" Command="{Binding AddTaskCommand}" />
+                    <Button Grid.Column="1" Text="📚 מקצועות" Command="{Binding GoSubjectsCommand}" />
+                </Grid>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Items}" IsVisible="{Binding IsNotGuest}">
+            <CollectionView.EmptyView>
+                <Label Text="אין משימות להצגה" HorizontalOptions="Center" Margin="0,30" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource Card}" Margin="0,0,0,8">
+                        <Grid ColumnDefinitions="6,*,Auto,Auto" ColumnSpacing="10">
+                            <BoxView Color="{Binding SubjectColorHex}" CornerRadius="3" />
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="{Binding TaskTitle}" FontAttributes="Bold" />
+                                <Label Text="{Binding Details}" FontSize="12" />
+                                <Label Text="{Binding StatusText}" FontSize="12" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="2" Text="{Binding ToggleButtonText}" WidthRequest="50"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TasksPageViewModel}}, Path=ToggleCommand}"
+                                    CommandParameter="{Binding .}" />
+                            <Button Grid.Column="3" Text="🗑" WidthRequest="50" BackgroundColor="#E53935"
+                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:TasksPageViewModel}}, Path=DeleteCommand}"
+                                    CommandParameter="{Binding .}" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
 </ContentPage>
